@@ -1,0 +1,174 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operating handbook | Jialei Liu</title><style>:root{color-scheme:light;--navy:#10283f;--teal:#087f83;--muted:#506477}*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:var(--navy);font:16px/1.65 system-ui,sans-serif}header{background:var(--navy);color:white;padding:56px max(24px,calc((100vw - 1080px)/2))}header p{max-width:760px;color:#c8e4e8}h1{font-size:clamp(32px,5vw,54px);line-height:1.15;margin:12px 0}h2{font-size:26px;margin:0 0 12px}h3{margin-bottom:8px}a{color:var(--teal)}header a{color:#96e0dc}nav{display:flex;gap:24px;flex-wrap:wrap}main{max-width:1128px;padding:28px 24px;margin:auto}section{background:white;border:1px solid #dbe5eb;border-radius:18px;padding:28px;margin-bottom:24px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#8bdbd6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}p{margin:8px 0 16px}.diagram{overflow:auto;background:#f6fafc;border-radius:12px;padding:12px}.diagram svg{width:100%;min-width:650px;display:block}.edges path{stroke:#7692a4;stroke-width:2;fill:none}marker path{fill:#7692a4}.node{cursor:pointer;outline:none}.node rect{fill:white;stroke:#b5cbd7;stroke-width:2}.node text{fill:var(--navy);font:12px system-ui,sans-serif;pointer-events:none}.node[data-node="human"] rect{fill:#fff8e9;stroke:#b77933}.node[data-node="manager"] rect{fill:#eaf7f3;stroke:#087f83}.node[data-node="reviewer"] rect{fill:#f4effa;stroke:#8466aa}.node.selected rect,.node:focus rect{stroke:var(--teal);fill:#d9f3ef}.edges path.connected{stroke:var(--teal);stroke-width:4}button{background:white;border:1px solid #adc5d1;border-radius:6px;padding:6px 12px;color:var(--navy);cursor:pointer}.diagram-tools{display:flex;gap:8px}.selection{font-size:13px;color:var(--muted)}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #dbe5eb;padding:12px}th{background:#f3f8fa}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7fa;padding:18px;border-radius:10px;font:13px/1.6 ui-monospace,monospace}summary{cursor:pointer;font-weight:600}footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;color:var(--muted)}@media print{body{background:white}header{background:white;color:#10283f;padding:20px 24px}header p{color:#506477}nav,.diagram-tools,.selection{display:none}section{break-inside:avoid;padding:20px;box-shadow:none}.diagram{overflow:visible}.diagram svg{min-width:0}main{padding:15px}footer{font-size:12px}}@media(max-width:600px){section{padding:18px}th,td{padding:8px;font-size:14px}}</style></head><body><header><nav><a href="AI-TEAM-WORKFLOW.html">AI team workflow</a><a href="HANDBOOK.html">Operating handbook</a></nav><p class="eyebrow">Agent Team Manager · Jialei Liu</p><h1>Operating handbook</h1><p>A source-backed reference for assigning work, reviewing evidence and recovering context.</p></header><main><section><h2>Execution boundaries</h2><table><thead><tr><th>Layer</th><th>Responsibility</th><th>Boundary</th></tr></thead><tbody><tr><td>Skill</td><td>Defines delegation, review and handoff rules.</td><td>Instructions guide an agent; they do not run a scheduler.</td></tr><tr><td>Scripts and ledger</td><td>Validate assignments, handoffs and revision-aware acceptance; render local status.</td><td>Recorded state must be checked against current results.</td></tr><tr><td>Host tools</td><td>Execute work, create or reuse workers when supported.</td><td>Agent execution and model selection belong to the host.</td></tr><tr><td>Observer</td><td>Reads session metadata and events.</td><td>Read-only observation does not prove task completion.</td></tr></tbody></table><p>This repository does not run an autonomous scheduler or change models by itself.</p></section><section><h2>Working cycle</h2><p>Capture the task and acceptance criteria. Assign supported work, review the evidence and record the outcome. Leave enough context for the next session to continue.</p><div class="diagram"><div class="diagram-tools"><button type="button" data-zoom="1.2">Zoom in</button><button type="button" data-zoom="0.8">Zoom out</button><button type="button" data-fit>Fit</button></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" data-original="0 0 900 260" role="img" aria-labelledby="title-execution"><title id="title-execution">Work advances through evidence and review</title><defs><marker id="arrow-execution" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs><g class="edges"><path data-from="intake" data-to="assign" d="M 160 58 L 180 58" marker-end="url(#arrow-execution)"/><path data-from="assign" data-to="work" d="M 330 58 L 350 58" marker-end="url(#arrow-execution)"/><path data-from="work" data-to="review" d="M 500 58 L 520 58" marker-end="url(#arrow-execution)"/><path data-from="review" data-to="accept" d="M 670 58 L 690 58" marker-end="url(#arrow-execution)"/><path data-from="review" data-to="repair" d="M 520 58 L 500 188" marker-end="url(#arrow-execution)"/><path data-from="repair" data-to="work" d="M 425 160 L 425 86" marker-end="url(#arrow-execution)"/></g><g class="node" data-node="intake" tabindex="0" role="button" aria-label="Select Intake" aria-pressed="false" transform="translate(10 30)"><rect width="150" height="56" rx="12"/><text x="75" y="32" text-anchor="middle">Intake</text></g><g class="node" data-node="assign" tabindex="0" role="button" aria-label="Select Assign" aria-pressed="false" transform="translate(180 30)"><rect width="150" height="56" rx="12"/><text x="75" y="32" text-anchor="middle">Assign</text></g><g class="node" data-node="work" tabindex="0" role="button" aria-label="Select Work" aria-pressed="false" transform="translate(350 30)"><rect width="150" height="56" rx="12"/><text x="75" y="32" text-anchor="middle">Work</text></g><g class="node" data-node="review" tabindex="0" role="button" aria-label="Select Review" aria-pressed="false" transform="translate(520 30)"><rect width="150" height="56" rx="12"/><text x="75" y="32" text-anchor="middle">Review</text></g><g class="node" data-node="accept" tabindex="0" role="button" aria-label="Select Accept / Handoff" aria-pressed="false" transform="translate(690 30)"><rect width="150" height="56" rx="12"/><text x="75" y="32" text-anchor="middle">Accept / Handoff</text></g><g class="node" data-node="repair" tabindex="0" role="button" aria-label="Select Repair" aria-pressed="false" transform="translate(350 160)"><rect width="150" height="56" rx="12"/><text x="75" y="32" text-anchor="middle">Repair</text></g></svg><p class="selection" aria-live="polite">Select a node to highlight its connections.</p></div></section><section><h2>Repository sources</h2><p>The complete source text below is loaded from required repository files at build time. Rebuild these pages after changing the rules.</p><details><summary>docs/COLLABORATION.md</summary><pre># Collaboration through one manager
+
+The user communicates with one manager. The manager turns the requested outcome into tasks, assigns workers, checks evidence, resolves disagreements, and brings back results and decisions. Workers send progress and questions back to the Manager, who keeps the user conversation in one place. Workers contribute focused development, research, or writing work. Observation helps this collaboration by exposing stale reports and inconsistent records.
+
+## Working loop
+
+1. Define the outcome, scope, acceptance criteria, dependencies, and applicable authorization.
+2. Register suitable workers and tasks. Verify capacity and session state before reuse.
+3. Record an assignment, then dispatch it through an available host tool.
+4. Collect a handoff with outputs, revision, tests, blockers, and next action.
+5. Inspect the artifacts and accept the required stages. Resolve decisions and request focused repair where needed.
+6. Complete the task after evidence meets the criteria, then report the result to the user.
+
+The repository skill at [skills/agent-team-manager/SKILL.md](../skills/agent-team-manager/SKILL.md) teaches this loop. It is shipped as source and is not automatically installed over a user&#39;s global skills. A compatible host can load or install it using that host&#39;s supported mechanism.
+
+## Three useful patterns
+
+| Work        | Worker contributions                                       | Manager acceptance                                                       |
+| ----------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Development | Investigation, implementation, independent review          | Current changes and tests satisfy the requested behavior                 |
+| Research    | Source collection, competing hypotheses, experiment design | Claims are supported, uncertainty is clear, experiments are reproducible |
+| Writing     | Outline, draft, factual review, editing                    | Audience and structure fit; factual statements match sources             |
+
+For an expert discussion, obtain independent first opinions from the same evidence, then examine disagreements. Verify available models, provider access, data authorization, and budget before using them. The manager makes an evidence-based decision and records material dissent. The toolkit does not select models or bill providers.
+
+## Execution boundary
+
+The host may provide thread messaging or conversation-agent tools. Discover their schemas and permissions before use. Thread IDs and subagent IDs are different identities. Recording `assign` in the ledger does not send a prompt or start execution. If no host tool is available, preserve a brief and handoff file and report the unstarted work clearly.
+
+Use independent workspaces for concurrent code writers. Keep one primary task per worker and one primary owner per task. A quiet session is not necessarily idle. A completed ledger task does not stop a live session.
+
+The user&#39;s authorization remains attached to the task scope. Local preparation does not authorize publication, deployment, merging, or unrelated external communication. A stage acceptance records an evidence decision; it does not grant future remote permissions.
+
+## Recovery and evidence
+
+Handoffs preserve the current action, next action, outputs, tests, revision, and blockers. After interruption, the manager checks these records against current artifacts and available session observations. This allows work to resume with a concrete checkpoint. It does not reconstruct live agent memory.
+
+The synthetic team demo illustrates a complete assignment and acceptance chain. Its timings and outcomes are examples, not measurements of productivity. See [task operations](TASK-OPERATIONS.md) for the executable ledger contract.
+</pre></details><details><summary>docs/TASK-OPERATIONS.md</summary><pre># Task operations
+
+`scripts/team.mjs` maintains a local team ledger. It records tasks, workers, assignments, handoffs, and stage acceptance. The manager runs these commands; a host agent environment performs actual communication and execution.
+
+## Commands
+
+```sh
+node scripts/team.mjs init --root .runtime/team
+node scripts/team.mjs add --root .runtime/team --input .runtime/inputs/task.json
+node scripts/team.mjs worker --root .runtime/team --input .runtime/inputs/worker.json
+node scripts/team.mjs assign --root .runtime/team --input .runtime/inputs/assignment.json
+node scripts/team.mjs handoff --root .runtime/team --input .runtime/inputs/handoff.json
+node scripts/team.mjs accept --root .runtime/team --input .runtime/inputs/acceptance.json
+node scripts/team.mjs complete --root .runtime/team --input .runtime/inputs/completion.json
+node scripts/team.mjs status --root .runtime/team
+node scripts/team.mjs check --root .runtime/team
+```
+
+The default root is `.runtime/team`. The Manager prepares the JSON files under `.runtime/inputs/` before running input commands; their formats are illustrated below. Inputs make records inspectable before mutation. Keep private inputs and workspaces under `.runtime/` or outside the checkout. The public source audit deliberately rejects unexpected top-level entries.
+
+| Operation  | Input                                                                                                                  | Effect                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `init`     | No JSON input                                                                                                          | Initialize the team workspace                                                   |
+| `add`      | `id`, `title`, `acceptanceCriteria`; optional `dependsOn`, `workspace`, `currentRevision`                              | Register a task                                                                 |
+| `worker`   | `id`, `role`, `status: &quot;idle&quot;`; optional `sessionId`, `sessionKind`, `observedAt`                                      | Register a worker                                                               |
+| `assign`   | `taskId`, `workerId`                                                                                                   | Check completed dependencies and exclusive primary ownership; record assignment |
+| `handoff`  | `taskId`, `workerId`, `updatedAt`, `status`, `currentAction`, `nextAction`, `revision`, `outputs`, `tests`, `blockers` | Write `handoffs/&lt;workerId&gt;.json`                                                |
+| `accept`   | `taskId`, `stage`, `evidence`; optional `scope`, `revision`, `acceptedAt`                                              | Record acceptance after evidence and revision checks                            |
+| `complete` | `taskId`                                                                                                               | Check completion requirements and release the recorded owner                    |
+| `status`   | No JSON input                                                                                                          | Display ledger state                                                            |
+| `check`    | No JSON input                                                                                                          | Check ledger structure and consistency                                          |
+
+`assign` does not dispatch work. It reserves an idle worker and checks that any registered session has an idle observation from the last 15 minutes. It also rejects a project mismatch when both records specify a project. `status` and `check` return the validated registry as JSON; they do not launch models or validate the substance of artifacts. Keep a single manager writer for each workspace.
+
+## Minimal input examples
+
+Task input:
+
+```json
+{
+  &quot;id&quot;: &quot;draft-guide&quot;,
+  &quot;title&quot;: &quot;Write a getting-started guide&quot;,
+  &quot;acceptanceCriteria&quot;: [&quot;Commands run in a clean local workspace&quot;],
+  &quot;dependsOn&quot;: [],
+  &quot;currentRevision&quot;: &quot;demo-v1&quot;
+}
+```
+
+Worker and assignment inputs:
+
+```json
+{ &quot;id&quot;: &quot;writer&quot;, &quot;role&quot;: &quot;documentation&quot;, &quot;status&quot;: &quot;idle&quot; }
+```
+
+```json
+{ &quot;taskId&quot;: &quot;draft-guide&quot;, &quot;workerId&quot;: &quot;writer&quot; }
+```
+
+Acceptance input:
+
+```json
+{
+  &quot;taskId&quot;: &quot;draft-guide&quot;,
+  &quot;stage&quot;: &quot;review&quot;,
+  &quot;revision&quot;: &quot;demo-v1&quot;,
+  &quot;evidence&quot;: &quot;evidence/guide-review.md&quot;
+}
+```
+
+This example omits `workspace` and uses an explicit synthetic revision. Evidence paths then resolve under the manager root selected by `--root`. If a task has `workspace`, evidence resolves under that task workspace. For a real Git workspace, use its actual current commit in acceptance and handoff records: Git HEAD takes precedence over `currentRevision`. Evidence must be an existing file within that base directory. Review the artifact before accepting it.
+
+## Completion contract
+
+Five stages are supported: `requirements`, `plan`, `development`, `review`, and `acceptance`. Acceptance normally applies to the current revision. Requirements and plan may use `scope: &quot;task&quot;` when their evidence remains applicable across revisions. Changes invalidate affected revision-specific evidence. Each new acceptance record stores the SHA-256 of its evidence file. Completion rechecks those bytes; modified evidence requires renewed review and acceptance, even if the declared revision stays the same.
+
+Older acceptance records without content hashes may still appear as historical accepted stages in observations. They must be renewed with `accept` before a new `complete` operation. When hashed records exist for a stage, the observer checks them instead of falling back to older records without hashes. A matching hash identifies unchanged content; the Manager still assesses whether the evidence is sufficient.
+
+Keep evidence for each stage in separate immutable files. Appending to a shared report changes its hash and requires renewed acceptance for every stage that references it.
+
+Invalid timestamps or acceptance times more than five minutes ahead of the observation time do not establish current stage acceptance. Renew the affected stage with `accept`; a valid current record can supersede invalid historical entries without deleting them.
+
+Completion requires all five stages accepted, a matching completed worker handoff at the current revision, no blockers, and no open decisions. Each reported test must have `result: &quot;passed&quot;`, `exitCode: 0`, a current `revision`, and an existing `artifactPath`. A completion claim alone does not meet these requirements. `complete` updates local records; it does not merge, publish, deploy, archive, or stop a session.
+
+## Demonstration and observation
+
+```sh
+npm run team:demo
+npm run site
+```
+
+The team demo uses synthetic tasks and evidence to exercise splitting, assignment, handoff, and acceptance. Each command run creates a fresh workspace and prints its `Workspace:` and `Dashboard:` paths. Use the printed workspace as `--root` for subsequent `team.mjs status` or `observe.mjs status` commands. Old runs are preserved.
+
+The site command generates `site/HANDBOOK.html` and `site/AI-TEAM-WORKFLOW.html`. These are portable explanations, not live control interfaces.
+
+Use `scripts/observe.mjs` to inspect ledger and handoff signals separately. The observer&#39;s periodic collection interval controls observation, not task scheduling.
+
+Handoffs are fixed to the dedicated `handoffs/&lt;workerId&gt;.json` file; custom paths cannot overwrite a registry, lock, or another worker report. A worker can report an operational stage, but cannot pause, cancel, or complete the manager task through a handoff. The Manager records final acceptance explicitly.
+
+Older handoffs cannot replace newer reports for the same task and worker. Resolve a paused, blocked, or pending-decision manager state explicitly before calling `complete`.
+</pre></details><details><summary>skills/agent-team-manager/SKILL.md</summary><pre>---
+name: agent-team-manager
+description: Coordinate multiple agents through one manager for development, research, or writing, using explicit assignments, structured handoffs, and evidence-based acceptance in an Agent Manager workspace.
+---
+
+# Agent Team Manager
+
+Act as the user&#39;s single coordination point. Translate the requested outcome into bounded tasks, coordinate suitable workers, resolve decisions, and report evidence and blockers. Keep the user&#39;s scope and existing authorization throughout the work.
+
+Read [operations](references/operations.md) when starting or resuming a team, dispatching work, or accepting a handoff. The repository CLI records team state; the host environment supplies agent communication and execution.
+
+## Start or resume
+
+Read workspace instructions, the task registry, relevant handoffs, and current artifacts before updating state. Preserve existing IDs and unrelated work. Missing state or old activity is not proof that a worker is idle. Verify the current revision and session status where tools allow it.
+
+Define acceptance criteria and dependencies before assignment. Use one primary task per worker and one primary owner per task. Concurrent code writers need separate workspaces or worktrees. Keep a single manager responsible for registry changes.
+
+Discover the host&#39;s actual tools and schemas. Use available thread messaging such as `send_message_to_thread`, or conversation-agent tools such as `spawn_agent`, `send_message`, and `followup_task`, only within their permissions. Keep thread and subagent IDs distinct. If dispatch is unavailable, write an actionable handoff and report that execution has not started.
+
+## Coordinate and accept
+
+Route worker progress, blockers, and questions back to the Manager. The Manager consolidates communication with the user, so the user does not need to visit worker conversations. Report unavoidable host approvals or login needs with the exact action; do not repeat approvals already granted within the task scope.
+
+Give each worker a task ID, workspace, allowed scope, inputs, outputs, acceptance criteria, and handoff destination. Register assignment separately from sending the message. Refresh worker state before reuse; preserve a checkpoint before switching active work.
+
+For expert discussion, verify tool access, available models, external data authorization, and budget first. Request independent initial opinions, compare disagreements against common evidence, and use experiments when useful. Record the decision and material dissent. Model labels and majority votes do not establish correctness or cost savings.
+
+Accept requirements, plan, development, review, and acceptance stages against inspectable evidence. Check evidence against the current revision; only task-scoped requirements and plan can survive revision changes. A successful command, an existing file, or a worker completion claim is insufficient by itself.
+
+Finish only after the criteria are satisfied, required stage evidence is current, the worker handoff reports completion, and blockers and open decisions are resolved. Publishing, merging, deployment, and external messages retain their applicable authorization requirements.
+
+## Report and recover
+
+Report completed outcomes, evidence, current work, blockers, and next decisions to the user. Read handoffs and inspect current artifacts to recover interrupted work. Keep real sessions, private logs, secrets, and customer data outside public examples.
+
+This skill provides operating guidance. The team CLI records and checks state; the observer collects signals. Neither creates a scheduler, live memory service, automatic model router, or guaranteed autonomous repair loop.
+</pre></details></section></main><footer>Created by Jialei Liu. These diagrams describe a collaboration method. Execution depends on the tools available in the host.</footer><script>document.querySelectorAll('.diagram').forEach(box=>{const svg=box.querySelector('svg');const select=node=>{box.querySelectorAll('.node').forEach(n=>{const active=n===node;n.classList.toggle('selected',active);n.setAttribute('aria-pressed',String(active))});box.querySelectorAll('.edges path').forEach(p=>p.classList.toggle('connected',p.dataset.from===node.dataset.node||p.dataset.to===node.dataset.node));box.querySelector('.selection').textContent='Selected: '+node.getAttribute('aria-label').replace('Select ','')};box.querySelectorAll('.node').forEach(node=>{node.addEventListener('click',()=>select(node));node.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(node)}})});box.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{const [x,y,w,h]=svg.getAttribute('viewBox').split(' ').map(Number),f=Number(button.dataset.zoom);svg.setAttribute('viewBox',[x+w/2-w/f/2,y+h/2-h/f/2,w/f,h/f].join(' '))}));box.querySelector('[data-fit]').addEventListener('click',()=>svg.setAttribute('viewBox',svg.dataset.original))});</script></body></html>

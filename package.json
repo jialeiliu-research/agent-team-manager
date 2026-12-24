@@ -1,0 +1,29 @@
+{
+  "name": "agent-team-manager",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Coordinate an AI team through your own manager agent, with reusable skills, task and handoff scripts, and local evidence-aware views.",
+  "author": "Jialei Liu",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "agent-manager": "scripts/observe.mjs",
+    "agent-team": "scripts/team.mjs"
+  },
+  "scripts": {
+    "provenance": "node scripts/provenance.mjs",
+    "provenance:check": "node scripts/provenance.mjs --check",
+    "test": "node --test scripts/*.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "status": "node scripts/observe.mjs status",
+    "audit:public": "node scripts/audit-public.mjs",
+    "package:public": "node scripts/package-public.mjs",
+    "team:demo": "node scripts/team-demo.mjs",
+    "team": "node scripts/team.mjs",
+    "site": "node scripts/render-site.mjs",
+    "readme:images": "node scripts/render-readme.mjs"
+  }
+}

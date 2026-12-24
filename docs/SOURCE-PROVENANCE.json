@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 2,
+  "preparedOn": "2026-12-24",
+  "scope": "Generic agent coordination skill, task and handoff scripts, local observer, synthetic examples, offline guides, publication guards, tests, and bilingual documentation.",
+  "excludedContent": [
+    "Operational task registries and handoffs",
+    "Real session logs and native snapshots",
+    "Business implementation and customer data",
+    "Credentials and private configuration",
+    "Original operational repository history",
+    "Local planning, intermediate reports, and Rust experiments",
+    "Private historical extraction fingerprints"
+  ],
+  "originalObserverExtraction": {
+    "description": "Reviewed generic observer file lineage. Private extraction details and historical source hashes are retained outside the public distribution.",
+    "files": [
+      {
+        "file": "scripts/observe.mjs",
+        "sourceKind": "Reviewed generic observer implementation adapted for this project"
+      },
+      {
+        "file": "scripts/observe-core.mjs",
+        "sourceKind": "Reviewed generic observer implementation adapted for this project"
+      },
+      {
+        "file": "scripts/cli-display.mjs",
+        "sourceKind": "Reviewed generic observer implementation adapted for this project"
+      },
+      {
+        "file": "scripts/codex-state-reader.mjs",
+        "sourceKind": "Reviewed generic observer implementation adapted for this project"
+      },
+      {
+        "file": "scripts/codex-sessions.mjs",
+        "sourceKind": "Reviewed generic observer implementation adapted for this project"
+      },
+      {
+        "file": "scripts/observe.test.mjs",
+        "sourceKind": "Reviewed generic observer implementation adapted for this project"
+      },
+      {
+        "file": "scripts/observe-watch.test.mjs",
+        "sourceKind": "Reviewed generic observer implementation adapted for this project"
+      },
+      {
+        "file": "scripts/codex-sessions.test.mjs",
+        "sourceKind": "Reviewed generic observer implementation adapted for this project"
+      }
+    ]
+  },
+  "currentSourceInventory": {
+    "description": "Current SHA-256 hashes of allowlisted UTF-8 source files with CRLF normalized to LF, matching Git archive content. This document excludes itself to avoid circular hashing.",
+    "files": [
+      {
+        "file": ".github/workflows/ci.yml",
+        "sha256": "43aaebe06f787407ae67b9bf3952317bb515f397fe9b971d812cdc5f4c489fe7",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": ".gitignore",
+        "sha256": "c5b076416457abcd81efdb7093b40eee12dc3e061f92198975cad375fd9b3ea1",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "AGENTS.md",
+        "sha256": "0cae7c3743765361fc25a46b01655c02e1356b9b3fe6864cde9b58295862ba5f",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "LICENSE",
+        "sha256": "318e78875d9138d7ecd23e6fadc7c8cab2be1f40e7d16d48ad2e50480a03af53",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "README.md",
+        "sha256": "64255207f3252825160e0cc88daa1e4ac17c3974f8f65d8a406801735ca8f3a1",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "README.zh-CN.md",
+        "sha256": "1b116980b6613381ca55d5423a34e19a6ca6f51379a694860619513d695fed3e",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "docs/ARCHITECTURE.md",
+        "sha256": "9e691522bd6aa41a99a69546afcf61551bac29092d73f3068363ec943154c405",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "docs/COLLABORATION.md",
+        "sha256": "cf1dbd05d2ef5811cc05a3756ac998a9c241d99ed7c27115d04f4729f0e315e7",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "docs/PERSONAL-GITHUB-POLICY.md",
+        "sha256": "a31428ecafa7cbcc329b735ddf3300bb02f13188f5887fc04bc53494f02c46aa",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "docs/RESUME.md",
+        "sha256": "c3c40f4458760d4ab660b0bdddd3b0c85b3d7832d7184981527a3e42acb3af73",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "docs/TASK-OPERATIONS.md",
+        "sha256": "c8c79085f4e68b1136f90f2d8aef7fae4d2f037289a5bb7e655ef65105e28cf0",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "docs/images/overview.svg",
+        "sha256": "88c0522a9af0edea40cbbf6c15472fd836812ade20be111817a060bfbd1a8569",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "docs/images/team-demo.svg",
+        "sha256": "c3cc381b5fa5e1ba09c673a14f34ffd229d67c0e3bd1744c7530af5008d08195",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "docs/images/work-loop.svg",
+        "sha256": "63f2ae4cdbea4586eb02522bfa9b702846121650e0e2f5304ba56064340bf445",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "package.json",
+        "sha256": "814bf2b04d949ec347f7a19d10aac9c6442030b9212e053799183841d4805349",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/audit-public.mjs",
+        "sha256": "aab737dbabbd18aa1436c2aab0a2ae45893b558536eb9e0ce098bcbe46656092",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/audit-public.test.mjs",
+        "sha256": "c7093eba25d5db89dfd4a030d429d7435421ff9f6bdb4c1987edc1d042865739",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/cli-display.mjs",
+        "sha256": "0349e441173037c1f25de6ef6f8f0877455d1869c00f688a9da1a069b490d21b",
+        "origin": "generic_observer_extraction_then_project_changes"
+      },
+      {
+        "file": "scripts/codex-sessions.mjs",
+        "sha256": "7651ae411890803f3e263efcadaeaddb85978ab2829d0e2087606a3246e8cfb7",
+        "origin": "generic_observer_extraction_then_project_changes"
+      },
+      {
+        "file": "scripts/codex-sessions.test.mjs",
+        "sha256": "7558601ae0f1b4ca8506f2a9c5f9d3072edcf5e68c0a31c39533e452046026cf",
+        "origin": "generic_observer_extraction_then_project_changes"
+      },
+      {
+        "file": "scripts/codex-state-reader.mjs",
+        "sha256": "0bdf66efbd6b77489589c2e333c9be6393979d2712c51a9a2bd71e93ccc00e8a",
+        "origin": "generic_observer_extraction_then_project_changes"
+      },
+      {
+        "file": "scripts/demo.mjs",
+        "sha256": "3f0eb5ff77164a9d081519c08c965dd3cb62415864a8afb34d691e0093ea93af",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/demo.test.mjs",
+        "sha256": "a80a5dbb103b7bae48cbea86cbbb9179c552cca6ff0e838ffcd9a1eb7a82b5e3",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/observe-core.mjs",
+        "sha256": "f8b1128c58af748a0b45627cbe82879b6f290e1ebd7f5e49563df5059d46699c",
+        "origin": "generic_observer_extraction_then_project_changes"
+      },
+      {
+        "file": "scripts/observe-watch.test.mjs",
+        "sha256": "ec4ab439c629218ae03ce222e74e36d56fc4349a237ba0fb4e80c7b80c7b140a",
+        "origin": "generic_observer_extraction_then_project_changes"
+      },
+      {
+        "file": "scripts/observe.mjs",
+        "sha256": "af1d299d03c5802a7e1f826f2ba2be6fbfd9515b241188eb6c82c13efe133fa3",
+        "origin": "generic_observer_extraction_then_project_changes"
+      },
+      {
+        "file": "scripts/observe.test.mjs",
+        "sha256": "0f436de337b63130d8f2fd3e606fa217fd2c2549c77c618fec5409757499cfa6",
+        "origin": "generic_observer_extraction_then_project_changes"
+      },
+      {
+        "file": "scripts/package-public.mjs",
+        "sha256": "2806eda321ae930b8b34707c6f5a8608ae4c3e20389f6ba9266927966e3621f7",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/personal-credential.mjs",
+        "sha256": "e3beb953b67d0cc0e0fbf1e69f91042a40f314cc7a373723079332959ea80d9a",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/personal-guard.mjs",
+        "sha256": "66d2f584eaec347a9d4aed231e7444200228ba6c8f47e27b36a655e4e1bff3ec",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/personal-guard.test.mjs",
+        "sha256": "ec137914436ed7ebb7deca3f9f42721357054e5529a772543e10c1001da2a0a3",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/provenance.mjs",
+        "sha256": "60d7a7dd9b65334dd6b332238ad02ac8699227503b9e5fe8b3feeb458f4c5b27",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/provenance.test.mjs",
+        "sha256": "ed29d3a6fc2d74706d4aa6654d269492ce2299b7515dfd06a2abeb326567a934",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/render-readme.mjs",
+        "sha256": "bbd835f961c3f47e8c193bed7cde686df371ccf2c2a8b91f7ad285d0189f4b0f",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/render-readme.test.mjs",
+        "sha256": "8e8f3dc93af006735b5eedd407a12459063f3ac2e5ddcb22a61531691cb65cd4",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/render-site.mjs",
+        "sha256": "4551c8339d4e159129b3661717674628ae02b1f413708b80b5b9e7d5685752f4",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/render-site.test.mjs",
+        "sha256": "195f91f9dc2667775aa466a0731e563f81b2757e2273aac3f846589e2dc80ccf",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/site-diagrams.mjs",
+        "sha256": "2f586a722605a1b84f30b352b1e85b801f72f9afc4ea1cec7332c45d4931cffd",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/team-core.mjs",
+        "sha256": "ee874831928ba332fd544ff9d409d3cb5e068390b80e24c4bd3fa4d598a48af7",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/team-demo.mjs",
+        "sha256": "12e0c6209840a5f2bed67ecc2b8afd1aa9eee1752847ec358c9bcd8ef9450b1c",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/team.mjs",
+        "sha256": "18a02c687064cc4f38a3c9ef9857ea28f5aa365b9cfe64241cd10b484579725a",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "scripts/team.test.mjs",
+        "sha256": "cb6f19ea86733ff777f3ed5da6fa7ecf0326d4017127af16d3cc44fa9b831d8e",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "site/AI-TEAM-WORKFLOW.html",
+        "sha256": "015313b8a0de2ac6ce1450568096489e3b45032d95aa2053038d59f3b3018d81",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "site/HANDBOOK.html",
+        "sha256": "bd704a46003d136fce0910091e1b991ad415d3a9c972c9a0fa708374228c775c",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "skills/agent-team-manager/SKILL.md",
+        "sha256": "e73eef5ce14e7d30dec64d390c35b06c8b0c72e215afd0ca63f1d7c8cc4f838c",
+        "origin": "project_implementation_or_documentation"
+      },
+      {
+        "file": "skills/agent-team-manager/references/operations.md",
+        "sha256": "310334cb1d5527593cbe8b923c897bf24c17229c0741cb90ecc3a9f66946f128",
+        "origin": "project_implementation_or_documentation"
+      }
+    ]
+  },
+  "sourceAndLicenseNotes": [
+    "The declared project license is MIT; see LICENSE.",
+    "The project has no runtime npm package dependencies. JavaScript uses Node.js built-in APIs.",
+    "Diagrams and previews are generated from project code and synthetic examples, not real sessions.",
+    "Technical lineage and hash checks are not an independent determination of employment-related ownership or publication rights."
+  ],
+  "implementedScope": [
+    "Manager collaboration skill and host-tool boundaries",
+    "Explicit assignment, dependency checks, structured handoffs and revision-aware acceptance",
+    "Opt-in native observation, CLI and HTML state views",
+    "Synthetic demonstration and static illustration generation"
+  ],
+  "notImplemented": [
+    "Independent agent scheduler or live-memory RPC",
+    "Automatic model routing or guaranteed autonomous repair",
+    "Verified productivity gains"
+  ],
+  "publicChanges": [
+    "Expanded original observer scope to generic agent-team coordination",
+    "Bilingual README and MIT license",
+    "Fresh isolated synthetic demo runs without inherited stale reports",
+    "Current source inventory separated from historical extraction hashes",
+    "Acceptance evidence content hashes verified again before completion; changed content invalidates current observed acceptance"
+  ]
+}
