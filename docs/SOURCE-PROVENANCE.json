@@ -53,7 +53,7 @@
     "files": [
       {
         "file": ".github/workflows/ci.yml",
-        "sha256": "43aaebe06f787407ae67b9bf3952317bb515f397fe9b971d812cdc5f4c489fe7",
+        "sha256": "fffc719d052cbfdd43772ac0232a61a490d8837a8668c4bc163e6d4976af5bfd",
         "origin": "project_implementation_or_documentation"
       },
       {
